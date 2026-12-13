@@ -58,11 +58,13 @@ jobs:
       - name: Type-check console examples
         # Vitest and vite build both skip type-checking, so a type error in an
         # example (a missing Buffer type, an ESM-only dependency whose types
-        # don't resolve) would otherwise reach main unnoticed. The web example
+        # don't resolve) would otherwise reach main unnoticed. Each example is
+        # checked with its own installed tsc, not the root's, so an example's
+        # TypeScript version is what actually gets tested. The web example
         # type-checks as part of its build below.
         run: |
-          npx tsc --noEmit --project examples/console
-          npx tsc --noEmit --project examples/blessedConsole
+          examples/console/node_modules/.bin/tsc --noEmit --project examples/console
+          examples/blessedConsole/node_modules/.bin/tsc --noEmit --project examples/blessedConsole
       - name: Build web example
         # A real browser bundle is the only check that the main entry needs no
         # Node shims: a stray node: import resolves to Vite's browser-external
