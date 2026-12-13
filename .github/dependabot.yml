@@ -102,6 +102,14 @@ updates:
       interval: 'monthly'
     open-pull-requests-limit: 5
     versioning-strategy: increase
+    # TEMPORARY: keep the examples on the same TypeScript major as the core.
+    # See the root dev-tooling entry above: TS 7 is blocked on typescript-eslint,
+    # so the core stays on TS 6.0.x. Remove together with that entry.
+    ignore:
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'typescript'
+        versions: ['>=7.0.0']
     labels:
       - 'dependencies'
       - 'npm'
@@ -121,6 +129,14 @@ updates:
       interval: 'monthly'
     open-pull-requests-limit: 5
     versioning-strategy: increase
+    # TEMPORARY: keep the examples on the same TypeScript major as the core.
+    # See the root dev-tooling entry above: TS 7 is blocked on typescript-eslint,
+    # so the core stays on TS 6.0.x. Remove together with that entry.
+    ignore:
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'typescript'
+        versions: ['>=7.0.0']
     labels:
       - 'dependencies'
       - 'npm'
@@ -140,6 +156,14 @@ updates:
       interval: 'monthly'
     open-pull-requests-limit: 5
     versioning-strategy: increase
+    # TEMPORARY: keep the examples on the same TypeScript major as the core.
+    # See the root dev-tooling entry above: TS 7 is blocked on typescript-eslint,
+    # so the core stays on TS 6.0.x. Remove together with that entry.
+    ignore:
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'typescript'
+        versions: ['>=7.0.0']
     labels:
       - 'dependencies'
       - 'npm'
