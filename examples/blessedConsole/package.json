@@ -20,7 +20,7 @@
   "devDependencies": {
     "@types/blessed": "^0.1.27",
     "@types/node": "^26.6.12",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3"
   }
 }
