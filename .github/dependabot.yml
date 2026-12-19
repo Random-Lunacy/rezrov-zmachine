@@ -18,37 +18,18 @@ updates:
         patterns:
           - '*'
 
-  # Root package — production dependencies (published library surface).
-  # 'widen' relaxes the package.json range instead of bumping the floor, so
-  # consumers installing this library aren't forced onto a newer minimum
-  # than they need.
-  - package-ecosystem: 'npm'
-    directory: '/'
-    schedule:
-      interval: 'weekly'
-      day: 'friday'
-    open-pull-requests-limit: 5
-    versioning-strategy: widen
-    allow:
-      - dependency-type: 'production'
-    labels:
-      - 'dependencies'
-      - 'npm'
-    commit-message:
-      prefix: 'chore'
-      include: 'scope'
-
-  # Root package — dev tooling (build/lint/test). 'increase' just bumps
-  # straight to latest since this tooling is never consumed downstream.
+  # Root package — published library dependencies and build/lint/test tooling.
+  # This must stay a single entry: Dependabot rejects two entries for the same
+  # ecosystem, directory and target branch, and then ignores the whole file.
+  # 'increase-if-necessary' only changes a package.json range when the new release
+  # falls outside it, so library consumers aren't forced onto newer minimums.
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
       interval: 'weekly'
       day: 'friday'
     open-pull-requests-limit: 10
-    versioning-strategy: increase
-    allow:
-      - dependency-type: 'development'
+    versioning-strategy: increase-if-necessary
     # TEMPORARY: TypeScript 7 is blocked upstream. 7.0 ships no JS API, which
     # typescript-eslint, ts-node, prettier-plugin-organize-imports and tsc-esm-fix
     # need, and typescript-eslint declares `typescript: >=4.8.4 <6.1.0`, so a TS 7
